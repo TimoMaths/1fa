@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZaloMini - Chat & Chơi Game Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MÀN HÌNH ĐĂNG NHẬP -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h1>ZaloMini</h1>
+            <p>Nhập tên của bạn để nhận mã ID kết bạn & chơi game online</p>
+            <input type="text" id="username-input" placeholder="Nhập tên của bạn..." maxlength="25">
+            <button id="login-btn">Vào ngay</button>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH CHÍNH -->
+    <div id="main-screen" class="screen hidden">
+        <aside class="sidebar">
+            <div class="profile-box">
+                <strong id="my-name"></strong>
+                <div class="my-id-row">
+                    ID: <span id="my-id"></span>
+                    <button id="copy-id-btn" title="Copy ID">Sao chép</button>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="search-id-input" placeholder="Nhập ID bạn bè (6 số)...">
+                <button id="search-btn">Tìm</button>
+            </div>
+            <div id="search-result" class="search-result hidden"></div>
+
+            <div class="friends-header">Danh sách bạn bè</div>
+            <ul id="friends-list" class="friends-list"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div id="empty-state" class="empty-state">
+                <p>Tìm mã ID ở cột trái để kết bạn, nhắn tin và rủ chơi Cờ Caro Online!</p>
+            </div>
+
+            <div id="chat-container" class="chat-container hidden">
+                <header class="chat-header">
+                    <span id="chat-friend-name">Tên bạn bè</span>
+                    <button id="invite-game-btn" class="game-btn">Chơi Cờ Caro</button>
+                </header>
+
+                <div class="workspace">
+                    <div class="chat-panel">
+                        <div id="messages-box" class="messages-box"></div>
+                        <form id="chat-form" class="chat-input-area">
+                            <input type="text" id="msg-input" placeholder="Nhập tin nhắn..." autocomplete="off">
+                            <button type="submit">Gửi</button>
+                        </form>
+                    </div>
+
+                    <div id="game-panel" class="game-panel hidden">
+                        <div class="game-info">
+                            <span id="game-status">Đang chờ...</span>
+                            <button id="reset-game-btn">Ván mới</button>
+                        </div>
+                        <div id="caro-board" class="caro-board"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
